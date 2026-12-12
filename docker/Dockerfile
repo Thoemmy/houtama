@@ -7,10 +7,32 @@ COPY ./extra/healthcheck.go ./extra/healthcheck.go
 RUN go build -o ./extra/healthcheck ./extra/healthcheck.go
 
 ############################################
-# Build
-# The base image (Node.js, Docker CLI, compose) is still Dockge's
+# Base: Node.js, Docker CLI and compose plugin
+# Built with every image, so Debian security updates and the latest Docker
+# CLI come in with each nightly and release. node is pinned by digest;
+# Dependabot proposes new ones.
 ############################################
-FROM louislam/dockge:base AS build
+FROM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS base
+RUN apt-get update \
+    && apt-get upgrade --yes \
+    && apt-get install --yes --no-install-recommends ca-certificates curl gnupg dumb-init \
+    && install -m 0755 -d /etc/apt/keyrings \
+    && curl -fsSL https://download.docker.com/linux/debian/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg \
+    && chmod a+r /etc/apt/keyrings/docker.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
+        > /etc/apt/sources.list.d/docker.list \
+    && apt-get update \
+    && apt-get install --yes --no-install-recommends docker-ce-cli docker-compose-plugin \
+    && apt-get purge --yes --auto-remove curl gnupg \
+    && rm -rf /var/lib/apt/lists/*
+# tsx (the server's runtime) and the other tools come from the app's own
+# node_modules
+ENV PATH="/app/node_modules/.bin:$PATH"
+
+############################################
+# Build
+############################################
+FROM base AS build
 WORKDIR /app
 COPY --chown=node:node  ./package.json ./package.json
 COPY --chown=node:node  ./package-lock.json ./package-lock.json
@@ -19,7 +41,7 @@ RUN npm ci --omit=dev
 ############################################
 # ⭐ Main Image
 ############################################
-FROM louislam/dockge:base AS release
+FROM base AS release
 # Links the image on ghcr.io to the repository (shown on its page, same visibility)
 LABEL org.opencontainers.image.source="https://github.com/Thoemmy/kontama"
 LABEL org.opencontainers.image.description="Kontama: a self-hosted manager for Docker compose stacks"
