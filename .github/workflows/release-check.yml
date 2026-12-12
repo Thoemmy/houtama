@@ -75,6 +75,38 @@ jobs:
           # build gets the current Debian packages and Docker CLI
           no-cache-filters: base
 
+      # The amd64 image again, loaded into Docker (the multi-platform build
+      # above can't be), mostly from the build cache
+      - name: Build amd64 for the scan
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: docker/Dockerfile
+          target: release
+          platforms: linux/amd64
+          load: true
+          tags: kontama:check
+          cache-from: type=gha,scope=release
+
+      # What Trivy finds in the image, as Kontama's own scan would show it.
+      # Informational: Debian findings without a fix can't be closed here.
+      - name: Scan the image with Trivy
+        env:
+          TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$RUNNER_TEMP:/out" "$TRIVY_IMAGE" \
+            image --quiet --scanners vuln --format json --output /out/trivy.json kontama:check
+          {
+            echo "### Trivy: kontama:check (amd64)"
+            echo
+            jq -r '[.Results[]?.Vulnerabilities[]?.Severity] | group_by(.) | map("- \(.[0]): \(length)") | .[]' "$RUNNER_TEMP/trivy.json"
+            echo
+            echo "| Critical | Package | Installed | Fixed | Where |"
+            echo "|---|---|---|---|---|"
+            jq -r '.Results[]? | .Target as $t | .Vulnerabilities[]? | select(.Severity == "CRITICAL")
+              | "| \(.VulnerabilityID) | \(.PkgName) | \(.InstalledVersion) | \(.FixedVersion // "-") | \($t) |"' "$RUNNER_TEMP/trivy.json"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
