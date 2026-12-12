@@ -51,7 +51,7 @@
         "socket.io": "~4.8.4",
         "socket.io-client": "~4.8.4",
         "ts-command-line-args": "~2.5.1",
-        "tsx": "~4.19.3",
+        "tsx": "~4.23.15",
         "type-fest": "~4.3.3",
         "yaml": "~2.9.1"
     },
