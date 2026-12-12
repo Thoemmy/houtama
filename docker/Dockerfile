@@ -1,7 +1,7 @@
 ############################################
 # Healthcheck Binary
 ############################################
-FROM golang:1.21.4-bookworm AS build_healthcheck
+FROM golang:1.27-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_healthcheck
 WORKDIR /app
 COPY ./extra/healthcheck.go ./extra/healthcheck.go
 RUN go build -o ./extra/healthcheck ./extra/healthcheck.go
