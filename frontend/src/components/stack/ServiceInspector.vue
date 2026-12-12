@@ -14,7 +14,7 @@
         </div>
 
         <div class="inspector__field">
-            <span class="form-label">{{ $tc("port", 2) }}</span>
+            <span class="form-label">{{ $t("port", 2) }}</span>
             <ArrayInput name="ports" :display-name="$t('port')" placeholder="HOST:CONTAINER" />
         </div>
 
@@ -42,12 +42,12 @@
         </div>
 
         <div class="inspector__field">
-            <span class="form-label">{{ $tc("environmentVariable", 2) }}</span>
+            <span class="form-label">{{ $t("environmentVariable", 2) }}</span>
             <ArrayInput name="environment" :display-name="$t('environmentVariable')" placeholder="KEY=VALUE" />
         </div>
 
         <div class="inspector__field">
-            <span class="form-label">{{ $tc("network", 2) }}</span>
+            <span class="form-label">{{ $t("network", 2) }}</span>
             <div v-if="networkList.length === 0 && Array.isArray(service.networks) && service.networks.length > 0" class="text-warning mb-2">
                 {{ $t("NoNetworksAvailable") }}
             </div>

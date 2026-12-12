@@ -5,7 +5,7 @@
         <template v-else>
             <div class="scan-filters">
                 <input v-model="search" type="search" class="form-control form-control-sm scan-search" :placeholder="$t('sbomSearchImage')" :aria-label="$t('sbomSearchImage')">
-                <span class="scan-filters__meta">{{ $tc("sbomPackageCount", filtered.length, [ filtered.length ]) }}</span>
+                <span class="scan-filters__meta">{{ $t("sbomPackageCount", [ filtered.length ], filtered.length) }}</span>
             </div>
             <p v-if="filtered.length === 0" class="scan-empty">{{ $t("sbomNoMatch") }}</p>
             <div v-else class="scan-table-wrap" :class="{ 'scan-table-wrap--fill': fill }">

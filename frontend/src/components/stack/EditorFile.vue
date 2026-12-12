@@ -58,7 +58,7 @@
             <span>{{ file === "compose" ? composeName : ".env" }}</span>
             <span v-if="file === 'compose'" :class="errors.length > 0 ? 'editor-file__bad' : 'editor-file__ok'">
                 <font-awesome-icon :icon="errors.length > 0 ? 'circle-exclamation' : 'check'" aria-hidden="true" />
-                {{ errors.length > 0 ? $tc("errorCount", errors.length, [ errors.length ]) : $t("noErrors") }}
+                {{ errors.length > 0 ? $t("errorCount", [ errors.length ], errors.length) : $t("noErrors") }}
             </span>
             <button
                 v-if="file === 'compose' && hints && hints.hints.value.length > 0"
@@ -72,7 +72,7 @@
                 @click="hints.open.value && hints.tab.value === 'open' ? hints.setOpen(false) : hints.showTab('open')"
             >
                 <font-awesome-icon icon="circle-info" aria-hidden="true" />
-                {{ $tc("composeHintsCount", hints.shown.value.length, [ hints.shown.value.length ]) }}
+                {{ $t("composeHintsCount", [ hints.shown.value.length ], hints.shown.value.length) }}
             </button>
             <span class="ms-auto">{{ $t("lnCol", [ cursor[file].line, cursor[file].col ]) }}</span>
         </footer>

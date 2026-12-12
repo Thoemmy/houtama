@@ -124,7 +124,7 @@
 
         <!-- Uploads that would replace files -->
         <DkModal :model-value="!!replacing" :title="$t('replaceFiles')" :ok-title="$t('replace')" ok-variant="danger" @update:model-value="!$event && (replacing = null)" @ok="replacing && startUploads(replacing.files, true)">
-            <p>{{ $tc("replaceFilesMsg", replacing?.names.length ?? 0, [ replacing?.names.join(", ") ]) }}</p>
+            <p>{{ $t("replaceFilesMsg", [ replacing?.names.join(", ") ], replacing?.names.length ?? 0) }}</p>
         </DkModal>
 
         <!-- Unsaved changes -->

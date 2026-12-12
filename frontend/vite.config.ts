@@ -18,6 +18,16 @@ export default defineConfig({
     build: {
         outDir: "../frontend-dist",
     },
+    css: {
+        preprocessorOptions: {
+            scss: {
+                // Bootstrap 5 is built on @import and the old global
+                // functions; these warnings go away with Bootstrap 6. Other
+                // deprecations still show.
+                silenceDeprecations: [ "import", "global-builtin", "color-functions", "if-function" ],
+            },
+        },
+    },
     plugins: [
         vue(),
         Components(),

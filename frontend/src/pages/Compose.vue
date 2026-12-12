@@ -881,7 +881,7 @@ export default {
             }
             this.stack.composeYAML = yaml;
             this.yamlCodeChange();
-            this.$root.toastSuccess(this.$tc("updRetagged", count, [ tag, count ]));
+            this.$root.toastSuccess(this.$t("updRetagged", [ tag, count ], count));
         },
 
         /** Update: when the stack has volumes, ask whether to back them up first */

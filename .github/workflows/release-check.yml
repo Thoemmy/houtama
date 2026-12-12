@@ -5,6 +5,8 @@ name: Release check
 # runs this instead: the same steps as the release build, without pushing,
 # and the cosign it installs verifies the published image as users do.
 # Signing itself can't be tried here: pull requests get no signing token.
+# Dependency changes run it too: the image installs them for all three
+# platforms, including native modules such as sqlite3.
 on:
   pull_request:
     branches: [master]
@@ -13,6 +15,8 @@ on:
       - ".github/workflows/nightly-release.yml"
       - ".github/workflows/release-check.yml"
       - "docker/**"
+      - "package.json"
+      - "package-lock.json"
 
 permissions: {}
 

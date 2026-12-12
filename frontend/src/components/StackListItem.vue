@@ -78,7 +78,7 @@ export default {
             let text = key === "?" ? this.$t("unknown") : this.$t(key);
             const summary = this.stack.status === RUNNING ? this.summary : undefined;
             if (summary && summary.containers > 0) {
-                text = this.degraded ? this.$t("upCount", [ summary.up, summary.containers ]) : this.$tc("runningCount", summary.containers, [ summary.containers ]);
+                text = this.degraded ? this.$t("upCount", [ summary.up, summary.containers ]) : this.$t("runningCount", [ summary.containers ], summary.containers);
                 if (summary.cpu !== undefined) {
                     text += ` · ${this.$t("cpuPercent", [ summary.cpu.toFixed(1) ])}`;
                 }

@@ -44,7 +44,7 @@
                     <a :href="commitLink(repo.url, repo.headCommit)" target="_blank" rel="noopener" class="git-mono">{{ repo.headCommit.slice(0, 7) }}</a>
                 </template>
                 <span v-if="repo.fetchedAt">{{ $t("checkedAgo", [ $t("timeAgo", [ ago(repo.fetchedAt) ]) ]) }}</span>
-                <span class="git-repo__interval">{{ $tc("checksEveryMinutes", repo.fetchMinutes, [ repo.fetchMinutes ]) }}</span>
+                <span class="git-repo__interval">{{ $t("checksEveryMinutes", [ repo.fetchMinutes ], repo.fetchMinutes) }}</span>
             </div>
 
             <p v-if="repo.stacks.length === 0" class="dk-panel__empty git-repo__none">{{ $t("noLinkedStacks") }}</p>

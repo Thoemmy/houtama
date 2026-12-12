@@ -12,7 +12,7 @@
                 <tbody>
                     <tr v-for="(row, index) in item.rows" :key="index" :class="`editor-diff__row--${row.type}`">
                         <template v-if="row.type === 'skip'">
-                            <td colspan="4" class="editor-diff__skip">{{ $tc("unchangedLines", row.count, [ row.count ]) }}</td>
+                            <td colspan="4" class="editor-diff__skip">{{ $t("unchangedLines", [ row.count ], row.count) }}</td>
                         </template>
                         <template v-else>
                             <td class="editor-diff__num">{{ row.oldLine ?? "" }}</td>

@@ -21,7 +21,7 @@
             <div>
                 <label for="repo-interval" class="form-label">{{ $t("repoCheckInterval") }}</label>
                 <select id="repo-interval" v-model.number="fetchMinutes" class="form-select" aria-describedby="repo-interval-hint">
-                    <option v-for="minutes in FETCH_CHOICES" :key="minutes" :value="minutes">{{ $tc("everyMinutes", minutes, [ minutes ]) }}</option>
+                    <option v-for="minutes in FETCH_CHOICES" :key="minutes" :value="minutes">{{ $t("everyMinutes", [ minutes ], minutes) }}</option>
                 </select>
                 <p id="repo-interval-hint" class="repo-form__hint">{{ $t("repoCheckIntervalHint") }}</p>
             </div>

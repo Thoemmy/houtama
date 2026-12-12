@@ -118,7 +118,7 @@
                                     <span v-if="v.packages[0]?.fixed" class="security-fix">{{ v.packages[0].installed }} → {{ v.packages[0].fixed }}</span>
                                     <span v-else class="security-muted">{{ $t("securityNoFix") }}</span>
                                     <span v-if="v.packages.length > 1" class="security-muted">+{{ v.packages.length - 1 }}</span>
-                                    <span class="security-muted">· {{ $tc("securityInImages", v.images.length, [ v.images.length ]) }}</span>
+                                    <span class="security-muted">· {{ $t("securityInImages", [ v.images.length ], v.images.length) }}</span>
                                 </div>
                             </div>
                         </li>
@@ -137,8 +137,8 @@
                                     <span class="security-image__ref">{{ img.ref }}</span>
                                     <span class="security-image__meta">
                                         <VulnBadges :counts="img.counts" compact />
-                                        <span v-if="img.kev > 0" class="security-image__kev"><font-awesome-icon icon="bolt" aria-hidden="true" /> {{ $tc("securityKevCount", img.kev, [ img.kev ]) }}</span>
-                                        <span v-if="img.running > 0" class="security-muted">{{ $tc("securityRunningCount", img.running, [ img.running ]) }}</span>
+                                        <span v-if="img.kev > 0" class="security-image__kev"><font-awesome-icon icon="bolt" aria-hidden="true" /> {{ $t("securityKevCount", [ img.kev ], img.kev) }}</span>
+                                        <span v-if="img.running > 0" class="security-muted">{{ $t("securityRunningCount", [ img.running ], img.running) }}</span>
                                     </span>
                                 </span>
                                 <font-awesome-icon icon="chevron-right" class="security-image__chevron" aria-hidden="true" />
@@ -187,7 +187,7 @@
 
                 <p v-if="filtered.length === 0" class="dk-panel__empty">{{ overview.vulns.length === 0 ? $t("scanNoFindings") : $t("scanNoMatching") }}</p>
                 <template v-else>
-                    <p class="security-count">{{ $tc("securityShownCount", filtered.length, [ filtered.length ]) }}</p>
+                    <p class="security-count">{{ $t("securityShownCount", [ filtered.length ], filtered.length) }}</p>
                     <ul class="security-vulns">
                         <li v-for="v in pageItems" :key="v.id" class="security-vuln" :class="{ open: expanded.has(v.id) }" :data-cve="v.id">
                             <button type="button" class="security-vuln__row" :aria-expanded="expanded.has(v.id)" @click="toggleExpanded(v.id)">
@@ -201,7 +201,7 @@
                                     <span class="security-vuln__title">{{ v.title }}</span>
                                 </span>
                                 <span class="security-vuln__tags"><ThreatTags :vuln="v" show-fixable /></span>
-                                <span class="security-vuln__images security-muted">{{ $tc("securityInImages", v.images.length, [ v.images.length ]) }}</span>
+                                <span class="security-vuln__images security-muted">{{ $t("securityInImages", [ v.images.length ], v.images.length) }}</span>
                                 <font-awesome-icon icon="chevron-down" class="security-vuln__chevron" aria-hidden="true" />
                             </button>
                             <div v-if="expanded.has(v.id)" class="security-vuln__details">
@@ -272,7 +272,7 @@
                 <p v-else-if="pkgResults.length === 0" class="dk-panel__empty">{{ $t("sbomNoMatch") }}</p>
                 <template v-else>
                     <p class="security-count">
-                        {{ $tc("sbomMatchCount", pkgResults.length, [ pkgResults.length, pkgImageCount ]) }}<template v-if="pkgMore"> · {{ $t("sbomMore") }}</template>
+                        {{ $t("sbomMatchCount", [ pkgResults.length, pkgImageCount ], pkgResults.length) }}<template v-if="pkgMore"> · {{ $t("sbomMore") }}</template>
                         <template v-if="pkgFailed.length > 0"> · {{ $t("sbomHostsFailed", [ pkgFailed.join(", ") ]) }}</template>
                     </p>
                     <table class="security-pkgs">

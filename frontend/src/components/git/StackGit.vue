@@ -85,7 +85,7 @@
             </div>
 
             <div v-if="status.behind && status.newCommits.length > 0" class="stack-git__commits">
-                <h3 class="stack-git__subtitle">{{ $tc("newCommits", status.newCommits.length, [ status.newCommits.length ]) }}</h3>
+                <h3 class="stack-git__subtitle">{{ $t("newCommits", [ status.newCommits.length ], status.newCommits.length) }}</h3>
                 <ul>
                     <li v-for="commit in status.newCommits.slice(0, 5)" :key="commit.oid">
                         <a :href="commitLink(status.url, commit.oid)" target="_blank" rel="noopener" class="stack-git__mono">{{ commit.oid.slice(0, 7) }}</a>
@@ -97,7 +97,7 @@
             </div>
 
             <div v-if="status.behind || status.changedFiles.length > 0" class="stack-git__actions">
-                <DkButton v-if="status.changedFiles.length > 0" size="sm" variant="outline-neutral" icon="code-compare" @click="showDiff = true">{{ $tc("showChanges", status.changedFiles.length, [ status.changedFiles.length ]) }}</DkButton>
+                <DkButton v-if="status.changedFiles.length > 0" size="sm" variant="outline-neutral" icon="code-compare" @click="showDiff = true">{{ $t("showChanges", [ status.changedFiles.length ], status.changedFiles.length) }}</DkButton>
                 <DkButton v-if="$root.can('editor')" size="sm" variant="outline-neutral" icon="file-import" :disabled="ctx.processing" @click="confirm(false)">{{ $t("syncFiles") }}</DkButton>
                 <DkButton v-if="$root.can('editor')" size="sm" variant="primary" icon="cloud-arrow-down" :disabled="ctx.processing" @click="confirm(true)">{{ $t("syncAndDeploy") }}</DkButton>
             </div>

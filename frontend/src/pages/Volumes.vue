@@ -68,7 +68,7 @@
                             <td><MountUsers :users="vol.users" :endpoint="endpoint" /></td>
                             <td>
                                 <router-link :to="volumeLink(vol.name, endpoint, 'backups')" class="volumes-table__backups">
-                                    <template v-if="vol.backups > 0">{{ $tc("backupCount", vol.backups, [ vol.backups ]) }} · {{ $t("timeAgo", [ ago(vol.lastBackup as string) ]) }}</template>
+                                    <template v-if="vol.backups > 0">{{ $t("backupCount", [ vol.backups ], vol.backups) }} · {{ $t("timeAgo", [ ago(vol.lastBackup as string) ]) }}</template>
                                     <template v-else>{{ $t("noBackups") }}</template>
                                 </router-link>
                             </td>
@@ -95,7 +95,7 @@
                     <div class="volume-card__meta">
                         <MountStatus :status="vol.status" />
                         <span>{{ vol.sizeBytes < 0 ? "—" : formatBytes(vol.sizeBytes) }}</span>
-                        <span v-if="vol.backups > 0">{{ $tc("backupCount", vol.backups, [ vol.backups ]) }}</span>
+                        <span v-if="vol.backups > 0">{{ $t("backupCount", [ vol.backups ], vol.backups) }}</span>
                     </div>
                     <MountUsers :users="vol.users" :endpoint="endpoint" />
                 </li>
@@ -161,7 +161,7 @@
                 <template #name><code class="volumes-delete__name">{{ deleteTarget?.name }}</code></template>
                 <template #size>{{ formatBytes(Math.max(0, deleteTarget?.sizeBytes ?? 0)) }}</template>
             </i18n-t>
-            <p v-if="deleteTarget && deleteTarget.backups > 0" class="mb-3">{{ $tc("deleteVolumeBackupsStay", deleteTarget.backups, [ deleteTarget.backups ]) }}</p>
+            <p v-if="deleteTarget && deleteTarget.backups > 0" class="mb-3">{{ $t("deleteVolumeBackupsStay", [ deleteTarget.backups ], deleteTarget.backups) }}</p>
             <i18n-t keypath="typeNameToConfirm" tag="label" for="delete-confirm" class="form-label">
                 <template #name><code class="volumes-delete__name">{{ deleteTarget?.name }}</code></template>
             </i18n-t>
@@ -179,12 +179,12 @@
             @update:model-value="bulk = $event ? bulk : null"
             @ok="removeBulk"
         >
-            <p>{{ $tc("removeVolumesMsg", bulk?.names.length ?? 0, [ bulk?.names.length ?? 0, formatBytes(bulk?.bytes ?? 0) ]) }}</p>
+            <p>{{ $t("removeVolumesMsg", [ bulk?.names.length ?? 0, formatBytes(bulk?.bytes ?? 0) ], bulk?.names.length ?? 0) }}</p>
             <ul class="volumes-bulk__list">
                 <li v-for="volName in bulk?.names ?? []" :key="volName" class="volumes-mono">{{ volName }}</li>
             </ul>
-            <p v-if="bulk?.kind === 'unused' && keptNamed > 0" id="volumes-kept-named">{{ $tc("removeUnusedKeepsNamed", keptNamed, [ keptNamed ]) }}</p>
-            <p v-if="bulk && bulk.backups > 0" class="mb-0">{{ $tc("removeVolumesBackupsStay", bulk.backups, [ bulk.backups ]) }}</p>
+            <p v-if="bulk?.kind === 'unused' && keptNamed > 0" id="volumes-kept-named">{{ $t("removeUnusedKeepsNamed", [ keptNamed ], keptNamed) }}</p>
+            <p v-if="bulk && bulk.backups > 0" class="mb-0">{{ $t("removeVolumesBackupsStay", [ bulk.backups ], bulk.backups) }}</p>
         </DkModal>
     </div>
 </template>

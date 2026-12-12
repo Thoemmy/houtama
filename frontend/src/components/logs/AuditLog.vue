@@ -101,7 +101,7 @@
                 <DkButton id="audit-more" size="sm" variant="outline-neutral" icon="chevron-down" :loading="loading" @click="loadMore">{{ $t("activityLoadMore") }}</DkButton>
             </div>
             <p v-else-if="entries.length > 0" class="logs-end">
-                {{ retentionDays === 0 ? $t("auditKeptForever") : $tc("auditKeptDays", retentionDays, [ retentionDays ]) }}
+                {{ retentionDays === 0 ? $t("auditKeptForever") : $t("auditKeptDays", [ retentionDays ], retentionDays) }}
                 <router-link to="/settings/security">{{ $t("auditChangeRetention") }}</router-link>
             </p>
         </section>

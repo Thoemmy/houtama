@@ -72,7 +72,7 @@
                             <dt>{{ $t("backups") }}</dt>
                             <dd>
                                 <router-link :to="volumeLink(volume.name, endpoint, 'backups')" class="volume-page__link">
-                                    <template v-if="volume.backups > 0">{{ $tc("backupCount", volume.backups, [ volume.backups ]) }} · {{ $t("timeAgo", [ ago(volume.lastBackup) ]) }}</template>
+                                    <template v-if="volume.backups > 0">{{ $t("backupCount", [ volume.backups ], volume.backups) }} · {{ $t("timeAgo", [ ago(volume.lastBackup) ]) }}</template>
                                     <template v-else>{{ $t("noBackups") }}</template>
                                 </router-link>
                             </dd>
@@ -88,7 +88,7 @@
                     <table v-else class="volume-table">
                         <thead>
                             <tr>
-                                <th scope="col">{{ $tc("container", 1) }}</th>
+                                <th scope="col">{{ $t("container", 1) }}</th>
                                 <th scope="col">{{ $t("pathInContainer") }}</th>
                                 <th scope="col">{{ $t("Status") }}</th>
                             </tr>
@@ -164,7 +164,7 @@
                 <template #name><code class="volume-page__code">{{ name }}</code></template>
                 <template #size>{{ formatBytes(Math.max(0, volume?.sizeBytes ?? 0)) }}</template>
             </i18n-t>
-            <p v-if="volume && volume.backups > 0" class="mb-3">{{ $tc("deleteVolumeBackupsStay", volume.backups, [ volume.backups ]) }}</p>
+            <p v-if="volume && volume.backups > 0" class="mb-3">{{ $t("deleteVolumeBackupsStay", [ volume.backups ], volume.backups) }}</p>
             <i18n-t keypath="typeNameToConfirm" tag="label" for="volume-delete-confirm" class="form-label">
                 <template #name><code class="volume-page__code">{{ name }}</code></template>
             </i18n-t>

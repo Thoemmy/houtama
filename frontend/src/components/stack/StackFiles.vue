@@ -21,7 +21,7 @@
             </ul>
             <p v-if="leftovers > 0" class="stack-files__note">
                 <font-awesome-icon icon="circle-info" aria-hidden="true" />
-                {{ $tc("leftoverNote", leftovers, [ leftovers ]) }}
+                {{ $t("leftoverNote", [ leftovers ], leftovers) }}
             </p>
         </section>
 
@@ -84,7 +84,7 @@
                     <span class="stack-volume__meta">
                         <span v-if="volume.exists && volume.sizeBytes >= 0">{{ formatBytes(volume.sizeBytes) }}</span>
                         <router-link v-if="volume.exists" :to="volumeLink(volume.name, 'backups')" class="stack-volume__backups">
-                            <template v-if="volume.backups > 0">{{ $tc("backupCount", volume.backups, [ volume.backups ]) }}</template>
+                            <template v-if="volume.backups > 0">{{ $t("backupCount", [ volume.backups ], volume.backups) }}</template>
                             <template v-else>{{ $t("noBackups") }}</template>
                         </router-link>
                     </span>

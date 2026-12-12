@@ -55,7 +55,7 @@
 
         <button v-if="unseen > 0" type="button" class="logs__latest" @click="scrollToEnd">
             <font-awesome-icon icon="arrow-down" aria-hidden="true" />
-            {{ $tc("newLogLines", unseen, [ unseen ]) }}
+            {{ $t("newLogLines", [ unseen ], unseen) }}
         </button>
     </section>
 </template>

@@ -13,10 +13,10 @@
                     >
                         <DkStatus v-if="!ctx.isAdd" :state="item.state ?? 'created'" hide-label decorative />
                         <span class="editor-nav__name">{{ item.name }}</span>
-                        <span v-if="hints?.perService.value[item.name]" class="editor-nav__hints" :title="$tc('composeHintsCount', hints.perService.value[item.name], [ hints.perService.value[item.name] ])">
+                        <span v-if="hints?.perService.value[item.name]" class="editor-nav__hints" :title="$t('composeHintsCount', [ hints.perService.value[item.name] ], hints.perService.value[item.name])">
                             <font-awesome-icon icon="circle-info" aria-hidden="true" />
                             {{ hints.perService.value[item.name] }}
-                            <span class="visually-hidden">{{ $tc("composeHintsCount", hints.perService.value[item.name], [ hints.perService.value[item.name] ]) }}</span>
+                            <span class="visually-hidden">{{ $t("composeHintsCount", [ hints.perService.value[item.name] ], hints.perService.value[item.name]) }}</span>
                         </span>
                         <span v-if="item.change" class="editor-nav__mark" :class="`editor-nav__mark--${item.change}`" :title="$t(item.change === 'new' ? 'serviceNew' : 'serviceModified')">
                             {{ item.change === "new" ? $t("new") : "M" }}

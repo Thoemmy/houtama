@@ -45,7 +45,7 @@
             <div class="home__col">
                 <DashPanel :title="$t('needsAttention')">
                     <template #actions>
-                        <span>{{ $tc("itemCount", attention.length, [ attention.length ]) }}</span>
+                        <span>{{ $t("itemCount", [ attention.length ], attention.length) }}</span>
                         <span aria-hidden="true">·</span>
                         <button type="button" class="home__link" @click="showImages = true">{{ $t("imageUpdates") }}</button>
                     </template>

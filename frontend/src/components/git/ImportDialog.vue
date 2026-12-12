@@ -1,5 +1,5 @@
 <template>
-    <DkModal :model-value="true" :title="$t('importStacksFrom', [ repoName(repo.url) ])" size="lg" :busy="busy" keep-open-on-ok :ok-title="selectedCount > 0 ? $tc('importStacks', selectedCount, [ selectedCount ]) : $t('importStacksNone')" :cancel-title="$t('cancel')" @ok="submit" @update:model-value="!$event && emit('close')">
+    <DkModal :model-value="true" :title="$t('importStacksFrom', [ repoName(repo.url) ])" size="lg" :busy="busy" keep-open-on-ok :ok-title="selectedCount > 0 ? $t('importStacks', [ selectedCount ], selectedCount) : $t('importStacksNone')" :cancel-title="$t('cancel')" @ok="submit" @update:model-value="!$event && emit('close')">
         <p class="import__intro">{{ $t("importStacksIntro") }}</p>
 
         <p v-if="loading" class="import__empty">{{ $t("loading") }}</p>
