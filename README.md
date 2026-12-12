@@ -107,6 +107,18 @@ services:
 | `KONTAMA_ENABLE_CONSOLE` | `false` | Allow the console in the web UI |
 | `KONTAMA_SSL_KEY`, `KONTAMA_SSL_CERT`, `KONTAMA_SSL_KEY_PASSPHRASE` | | Serve HTTPS |
 | `NODE_EXTRA_CA_CERTS` | | PEM file with extra root certificates to trust, also given to Trivy and cosign |
+| `KONTAMA_FRAME_ANCESTORS` | none | Pages that may show Kontama in a frame, see below |
+
+### Showing Kontama in a dashboard
+
+Kontama sends a Content-Security-Policy that forbids showing it in a frame of another page, so no other site can lay Kontama under its own buttons (clickjacking). To embed it in a dashboard such as Homarr, Organizr or Home Assistant, list the dashboard's address, separated by spaces:
+
+```yaml
+    environment:
+      - KONTAMA_FRAME_ANCESTORS=https://dash.example.com
+```
+
+Origins (`https://dash.example.com`, `http://192.168.1.10:7575`), host patterns (`*.example.com`) and `'self'` are accepted. An invalid value is logged, and framing stays forbidden. If your reverse proxy adds a Content-Security-Policy of its own, the browser applies both, so the stricter one wins.
 
 ### Behind a proxy that inspects HTTPS
 

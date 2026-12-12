@@ -31,7 +31,7 @@ The fixture stacks are copied from `env/stacks`. The suites in `suites/` then ru
 
 The output of each suite (`<suite>.log`), the screenshots and the server log (`server.log`) stay in `.work` until the next run.
 
-After the suites, the run also fails if the server warned about socket events without a role in `backend/permissions.ts` (such events are admin only until they are listed).
+After the suites, the run also fails if the server warned about socket events without a role in `backend/permissions.ts` (such events are admin only until they are listed). It also fails if the browser reported anything the Content-Security-Policy blocked (`CSP blocked` in `server.log`), apart from the `csp` suite's own self-test.
 
 ## In CI
 

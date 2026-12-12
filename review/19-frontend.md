@@ -79,6 +79,8 @@ plain text.
 
 ## 19.4 No Content-Security-Policy as a safety net — Low
 
+**Status: ✅ Fixed.** The server sends a Content-Security-Policy with every response: scripts only from Kontama itself (no inline scripts, no eval), inline styles allowed (CodeMirror, xterm.js and Font Awesome add them at run time), images from Kontama, `data:` and `https:` (template logos), the socket only to the same origin, `object-src 'none'`, `base-uri`/`form-action 'self'`. Framing is forbidden (`frame-ancestors 'none'` and `X-Frame-Options: DENY`); `KONTAMA_FRAME_ANCESTORS` allows dashboards. Also `X-Content-Type-Options: nosniff` and `Referrer-Policy: same-origin`. Browsers report blocks to `/api/csp-report`, logged once each; the UI test run fails on any. The logo in the sidebar and setup page was an `<object>` and is an `<img>` now.
+
 The server sends no CSP (1.9). With the `v-html`-free codebase the risk is low, but a CSP like
 `default-src 'self'; img-src 'self' https: data:; connect-src 'self' wss:; frame-ancestors 'none'`
 would limit any future XSS (no exfiltration to other hosts), stop clickjacking, and make the

@@ -24,7 +24,7 @@ export KONTAMA_EPSS_URL="http://localhost:5055/epss"
 # Four groups of about the same length, in the order of a full run. A new
 # suite goes into one of them.
 GROUP1="auto git area details editor mobile5 stack palette dash interact theme logs8 images"
-GROUP2="volumes update picker files bugs networks transfer fixes16 gitint templates"
+GROUP2="volumes update picker files bugs networks transfer fixes16 gitint templates csp"
 GROUP3="arcane rowactions voldetail history settings registries scans security sbom imagedetail updates"
 GROUP4="signatures enforcement activity logs jobs backups hints health users tlsca oidc review"
 ALL="$GROUP1 $GROUP2 $GROUP3 $GROUP4"
@@ -148,6 +148,14 @@ done
 if grep -aq "Events without a role" "$W/server.log"; then
     failed="$failed permissions"
     echo "✗ permissions: $(grep -a -o "Events without a role.*" "$W/server.log" | head -1)"
+fi
+
+# The browser reports what the Content-Security-Policy blocked; the server
+# logs each block once. The csp suite's own self-test aside: its page, and
+# the frame it embeds Kontama in (reported for the origin only)
+if grep -a "CSP blocked" "$W/server.log" | grep -v "/csp-selftest" | grep -vq "(frame-ancestors)"; then
+    failed="$failed csp"
+    echo "✗ csp: $(grep -a -o "CSP blocked.*" "$W/server.log" | grep -v "/csp-selftest" | grep -v "(frame-ancestors)" | sort -u | head -3 | tr '\n' ' ')"
 fi
 
 echo

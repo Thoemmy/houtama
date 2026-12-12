@@ -12,7 +12,7 @@
         <!-- Desktop: icon rail -->
         <nav v-if="! $root.isMobile && $root.loggedIn" class="rail" :aria-label="$t('Navigation')">
             <router-link to="/" class="rail__logo" :title="'Kontama'">
-                <object width="32" height="32" data="/icon.svg" aria-hidden="true" />
+                <img width="32" height="32" src="/icon.svg" alt="" aria-hidden="true">
                 <span class="visually-hidden">Kontama</span>
             </router-link>
 
@@ -49,7 +49,7 @@
         <!-- Mobile header -->
         <header v-if="$root.isMobile" class="mobile-header">
             <router-link to="/" class="mobile-header__brand text-decoration-none">
-                <object width="28" height="28" data="/icon.svg" aria-hidden="true" />
+                <img width="28" height="28" src="/icon.svg" alt="" aria-hidden="true">
                 <span class="title">Kontama</span>
             </router-link>
             <button v-if="$root.loggedIn" type="button" class="mobile-header__search" :aria-label="$t('commandPalette')" @click="openPalette">
@@ -255,7 +255,7 @@ $rail-width: 64px;
     display: flex;
     margin-bottom: var(--dk-space-3);
 
-    object {
+    img {
         pointer-events: none;
     }
 }
@@ -397,7 +397,7 @@ main {
     gap: var(--dk-space-2);
     font-size: var(--dk-font-size-lg);
 
-    object {
+    img {
         pointer-events: none;
     }
 
