@@ -3,6 +3,7 @@ import { MainRouter } from "./routers/main-router";
 import { BackupTransferRouter } from "./backup-transfer";
 import { SbomRouter } from "./sbom";
 import { OidcRouter } from "./oidc";
+import { cspReportRouter, securityHeaders } from "./security-headers";
 import * as fs from "node:fs";
 import { PackageJson } from "type-fest";
 import { Database } from "./database";
@@ -233,6 +234,10 @@ export class KontamaServer {
             log.info("server", "Server Type: HTTP");
             this.httpServer = http.createServer(this.app);
         }
+
+        // Content-Security-Policy and friends, for every response
+        this.app.use(securityHeaders());
+        this.app.use(cspReportRouter());
 
         // Binding Routers
         for (const router of this.routerList) {
