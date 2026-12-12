@@ -133,7 +133,7 @@
                     <StatusCard id="image-users" :title="$t('imageUsedBy')">
                         <template #chip>
                             <span class="image-chip" :class="image.users.length > 0 ? 'image-chip--good' : 'image-chip--muted'">
-                                {{ image.users.length === 0 ? $t("imageUnused") : $tc("imageContainerCount", image.users.length, [ image.users.length ]) }}
+                                {{ image.users.length === 0 ? $t("imageUnused") : $t("imageContainerCount", [ image.users.length ], image.users.length) }}
                             </span>
                         </template>
                         <p v-if="image.users.length === 0" class="image-card__text">{{ $t("imageNoContainers") }}</p>
@@ -154,7 +154,7 @@
                     <div class="image-side">
                         <!-- Other versions of the repository -->
                         <StatusCard v-if="repo" id="image-versions" :title="$t('imageVersionsOf', [ repo.split('/').pop() ])">
-                            <template #chip><span class="image-chip image-chip--muted">{{ $tc("imageLocalCount", repoImages.length, [ repoImages.length ]) }}</span></template>
+                            <template #chip><span class="image-chip image-chip--muted">{{ $t("imageLocalCount", [ repoImages.length ], repoImages.length) }}</span></template>
                             <ul class="image-versions">
                                 <li v-if="image.updateInfo?.newerTag && !localTags.has(image.updateInfo.newerTag)" class="image-versions__row">
                                     <span class="image-versions__tag">{{ image.updateInfo.newerTag }}</span>
@@ -423,7 +423,7 @@
                             </span>
                             <button v-if="layer.diffId && layerFindings.get(layer.diffId)" type="button" class="image-layer__vulns" @click="showLayerFindings(layer.diffId)">
                                 <VulnBadges :counts="layerFindings.get(layer.diffId)!.counts" compact />
-                                <span>{{ $tc("imageLayerFindings", layerFindings.get(layer.diffId)!.total, [ layerFindings.get(layer.diffId)!.total ]) }}</span>
+                                <span>{{ $t("imageLayerFindings", [ layerFindings.get(layer.diffId)!.total ], layerFindings.get(layer.diffId)!.total) }}</span>
                                 <span class="image-layer__sources">{{ layerFindings.get(layer.diffId)!.sources.join(", ") }}</span>
                             </button>
                         </div>

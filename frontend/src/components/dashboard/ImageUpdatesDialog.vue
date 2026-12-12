@@ -25,7 +25,7 @@
         </p>
 
         <details v-if="notChecked.length > 0" class="images__unknown">
-            <summary>{{ $tc("imagesNotCheckable", notChecked.length, [ notChecked.length ]) }}</summary>
+            <summary>{{ $t("imagesNotCheckable", [ notChecked.length ], notChecked.length) }}</summary>
             <ul>
                 <li v-for="item in notChecked" :key="item.key">
                     <code>{{ item.image }}</code> — {{ item.reason }}

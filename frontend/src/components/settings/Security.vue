@@ -21,7 +21,7 @@
                         :aria-checked="sessionHours === n"
                         @click="sessionHours !== n && settingsContext.saveSetting('sessionHours', n)"
                     >
-                        {{ $tc("sessionHours", n, [ n ]) }}
+                        {{ $t("sessionHours", [ n ], n) }}
                     </button>
                 </div>
             </SettingsRow>
@@ -38,7 +38,7 @@
                         :aria-checked="rememberDays === n"
                         @click="rememberDays !== n && settingsContext.saveSetting('rememberDays', n)"
                     >
-                        {{ $tc("sessionDays", n, [ n ]) }}
+                        {{ $t("sessionDays", [ n ], n) }}
                     </button>
                 </div>
             </SettingsRow>
@@ -60,7 +60,7 @@
                         :aria-checked="auditRetention === days"
                         @click="auditRetention !== days && settingsContext.saveSetting('auditRetentionDays', days)"
                     >
-                        {{ days === 0 ? $t("auditRetentionForever") : $tc("auditRetentionDays", days, [ days ]) }}
+                        {{ days === 0 ? $t("auditRetentionForever") : $t("auditRetentionDays", [ days ], days) }}
                     </button>
                 </div>
             </SettingsRow>

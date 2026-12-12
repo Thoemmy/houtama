@@ -2,7 +2,7 @@
     <section class="dk-panel mb-4" aria-labelledby="stack-services-title">
         <header class="dk-panel__head">
             <h2 id="stack-services-title" class="dk-panel__title">
-                {{ $tc("container", 2) }} <span class="dk-panel__count">{{ rows.length }}</span>
+                {{ $t("container", 2) }} <span class="dk-panel__count">{{ rows.length }}</span>
             </h2>
             <span class="dk-panel__hint">{{ $t("liveEvery5s") }}</span>
         </header>
@@ -15,7 +15,7 @@
                 <tr>
                     <th scope="col">{{ $t("service") }}</th>
                     <th scope="col">{{ $t("Status") }}</th>
-                    <th scope="col">{{ $tc("port", 2) }}</th>
+                    <th scope="col">{{ $t("port", 2) }}</th>
                     <th scope="col">{{ $t("CPU") }}</th>
                     <th scope="col">{{ $t("memory") }}</th>
                     <th scope="col"><span class="visually-hidden">{{ $t("actions") }}</span></th>
@@ -32,7 +32,7 @@
                             <DkStatus :state="item.state ?? 'created'" :label="item.state ? undefined : $t('notCreated')" pill />
                             <span v-if="item.containers > 1" class="services__replicas" :title="$t('containerCount', [ item.containers ])">×{{ item.containers }}</span>
                             <span v-if="item.since || item.restarts" class="services__since">
-                                {{ item.since }}<template v-if="item.since && item.restarts"> · </template><span v-if="item.restarts" class="services__restarts" :title="$t('restartsHint')">{{ $tc("restartCount", item.restarts, [ item.restarts ]) }}</span>
+                                {{ item.since }}<template v-if="item.since && item.restarts"> · </template><span v-if="item.restarts" class="services__restarts" :title="$t('restartsHint')">{{ $t("restartCount", [ item.restarts ], item.restarts) }}</span>
                             </span>
                         </td>
                         <td class="services__ports">
@@ -111,7 +111,7 @@
                     </span>
                 </div>
                 <div v-if="item.since || item.restarts" class="service-card__since">
-                    {{ item.since }}<template v-if="item.since && item.restarts"> · </template><span v-if="item.restarts" class="services__restarts">{{ $tc("restartCount", item.restarts, [ item.restarts ]) }}</span>
+                    {{ item.since }}<template v-if="item.since && item.restarts"> · </template><span v-if="item.restarts" class="services__restarts">{{ $t("restartCount", [ item.restarts ], item.restarts) }}</span>
                 </div>
             </li>
         </ul>

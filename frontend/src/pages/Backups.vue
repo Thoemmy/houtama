@@ -66,7 +66,7 @@
                         <span v-if="!group.exists" class="backups-pill backups-pill--muted">{{ $t("volumeGone") }}</span>
                         <span v-if="showHost" class="backups-host">{{ hostName(group.endpoint) }}</span>
                         <span class="backups-group__meta">
-                            {{ $tc("backupCount", group.rows.length, [ group.rows.length ]) }} · {{ formatBytes(group.bytes) }}<template v-if="group.keep"> · {{ $t("jobKeepsLast", [ group.keep ]) }}</template>
+                            {{ $t("backupCount", [ group.rows.length ], group.rows.length) }} · {{ formatBytes(group.bytes) }}<template v-if="group.keep"> · {{ $t("jobKeepsLast", [ group.keep ]) }}</template>
                         </span>
                     </div>
 
@@ -100,7 +100,7 @@
                                         <font-awesome-icon :icon="row.test.ok ? 'check' : 'triangle-exclamation'" aria-hidden="true" />
                                         {{ row.test.ok ? $t("restoreTestOk") : $t("restoreTestFailed") }}
                                     </span>
-                                    <span class="backups-row__sub">{{ $t("timeAgo", [ ago(row.test.at) ]) }} · {{ $tc("filesCount", row.test.files, [ row.test.files ]) }}</span>
+                                    <span class="backups-row__sub">{{ $t("timeAgo", [ ago(row.test.at) ]) }} · {{ $t("filesCount", [ row.test.files ], row.test.files) }}</span>
                                     <span v-if="row.test.error" class="backups-row__error">{{ row.test.error }}</span>
                                 </template>
                                 <span v-else class="backups-muted">{{ $t("restoreTestNever") }}</span>

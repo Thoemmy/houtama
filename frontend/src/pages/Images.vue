@@ -271,7 +271,7 @@
             @update:model-value="pruneAll = $event ? pruneAll : null"
             @ok="prune"
         >
-            <p>{{ $tc("pruneImagesMsg", pruneList.length, [ pruneList.length, formatBytes(sum(pruneList)) ]) }}</p>
+            <p>{{ $t("pruneImagesMsg", [ pruneList.length, formatBytes(sum(pruneList)) ], pruneList.length) }}</p>
             <ul class="prune-list">
                 <li v-for="img in pruneList.slice(0, 8)" :key="img.id">
                     <span class="images-mono">{{ displayName(img) }}</span>

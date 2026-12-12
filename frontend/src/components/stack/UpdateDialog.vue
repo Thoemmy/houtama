@@ -5,7 +5,7 @@
             <input id="update-backup" v-model="backup" class="form-check-input" type="checkbox">
             <label class="form-check-label" for="update-backup">{{ $t("backupBeforeUpdate") }}</label>
         </div>
-        <p class="form-text update-dialog__hint">{{ $tc("backupBeforeUpdateHint", volumes.length, [ volumeList, total ]) }}</p>
+        <p class="form-text update-dialog__hint">{{ $t("backupBeforeUpdateHint", [ volumeList, total ], volumes.length) }}</p>
         <p v-if="backup && lastBackup" class="form-text mb-0">{{ $t("lastBackupWas", [ $t("timeAgo", [ ago(lastBackup) ]) ]) }}</p>
     </DkModal>
 </template>

@@ -2,7 +2,7 @@
     <DashPanel :title="$t('containerHealth')" class="health">
         <template #actions>
             <span v-if="loaded" class="health__issues" :class="{ 'health__issues--bad': problems.length > 0 }">
-                {{ problems.length > 0 ? $tc("healthProblemCount", problems.length, [ problems.length ]) : $t("healthAllFine") }}
+                {{ problems.length > 0 ? $t("healthProblemCount", [ problems.length ], problems.length) : $t("healthAllFine") }}
             </span>
         </template>
 
@@ -36,7 +36,7 @@
                             <code v-if="item.healthOutput" class="health__output" :title="item.healthOutput">{{ item.healthOutput }}</code>
                         </template>
                         <span v-else-if="issue === 'restarts'">
-                            {{ $tc("healthRestarts", item.restartsLastHour, [ item.restartsLastHour ]) }}
+                            {{ $t("healthRestarts", [ item.restartsLastHour ], item.restartsLastHour) }}
                             <span v-if="item.state === 'restarting'" class="health__muted">· {{ $t("healthRestartingNow") }}</span>
                         </span>
                         <template v-else-if="issue === 'memory' && item.memoryBytes !== undefined">

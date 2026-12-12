@@ -27,7 +27,7 @@
             <table v-else-if="!$root?.isMobile" class="networks-table">
                 <thead>
                     <tr>
-                        <th scope="col">{{ $tc("network", 1) }}</th>
+                        <th scope="col">{{ $t("network", 1) }}</th>
                         <th scope="col">{{ $t("networkDriver") }}</th>
                         <th scope="col">{{ $t("networkSubnet") }}</th>
                         <th scope="col">{{ $t("Status") }}</th>
@@ -118,7 +118,7 @@
 
         <!-- Remove unused -->
         <DkModal v-model="showPrune" :title="$t('removeUnusedNetworks')" :ok-title="$t('removeUnusedNetworks')" ok-variant="danger" keep-open-on-ok :busy="working === 'prune'" @ok="prune">
-            <p>{{ $tc("pruneNetworksMsg", removable.length, [ removable.length ]) }}</p>
+            <p>{{ $t("pruneNetworksMsg", [ removable.length ], removable.length) }}</p>
             <ul class="networks-prune-list">
                 <li v-for="net in removable" :key="net.id"><code class="networks-code">{{ net.name }}</code></li>
             </ul>

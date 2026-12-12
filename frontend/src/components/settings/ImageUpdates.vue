@@ -17,7 +17,7 @@
                         :disabled="!settingsLoaded || settings.imageUpdateCheck === false"
                         @click="interval !== hours && saveSetting('imageUpdateHours', hours)"
                     >
-                        {{ $tc("everyHours", hours, [ hours ]) }}
+                        {{ $t("everyHours", [ hours ], hours) }}
                     </button>
                 </div>
             </SettingsRow>

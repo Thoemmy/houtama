@@ -4,12 +4,12 @@
             <p v-if="ctx.isEditMode && !ctx.isAdd" class="stack-head__eyebrow">{{ $t("editingStack") }}</p>
             <h1 v-if="ctx.isAdd" class="stack-head__title">
                 {{ $t("newStack") }}
-                <span v-if="ctx.changeCount > 0" class="stack-head__changes">{{ $tc("unsavedChanges", ctx.changeCount, [ ctx.changeCount ]) }}</span>
+                <span v-if="ctx.changeCount > 0" class="stack-head__changes">{{ $t("unsavedChanges", [ ctx.changeCount ], ctx.changeCount) }}</span>
             </h1>
             <h1 v-else-if="ctx.isEditMode" class="stack-head__title">
                 {{ ctx.stack.name }}
                 <span class="stack-head__changes" :class="{ 'stack-head__changes--none': ctx.changeCount === 0 }">
-                    {{ ctx.changeCount > 0 ? $tc("unsavedChanges", ctx.changeCount, [ ctx.changeCount ]) : $t("noUnsavedChanges") }}
+                    {{ ctx.changeCount > 0 ? $t("unsavedChanges", [ ctx.changeCount ], ctx.changeCount) : $t("noUnsavedChanges") }}
                 </span>
             </h1>
             <h1 v-else class="stack-head__title">
