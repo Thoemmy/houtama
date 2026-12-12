@@ -80,6 +80,9 @@ jobs:
           push: true
           tags: ${{ steps.image.outputs.name }}:nightly
           cache-from: type=gha,scope=nightly
+          # The base stage runs apt-get upgrade: never from the cache, so each
+          # build gets the current Debian packages and Docker CLI
+          no-cache-filters: base
           cache-to: type=gha,mode=max,scope=nightly
 
       # Keyless cosign signature (Sigstore). Kontama shows it as verified

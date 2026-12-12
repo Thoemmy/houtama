@@ -71,6 +71,9 @@ jobs:
           platforms: linux/amd64,linux/arm64,linux/arm/v7
           push: false
           cache-from: type=gha,scope=release
+          # The base stage runs apt-get upgrade: never from the cache, so each
+          # build gets the current Debian packages and Docker CLI
+          no-cache-filters: base
 
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
