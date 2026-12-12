@@ -101,5 +101,10 @@
         "vue-router": "~4.5.0",
         "vue-toastification": "2.0.0-rc.5",
         "wait-on": "^7.2.0"
+    },
+    "overrides": {
+        "@mapbox/node-pre-gyp": "^2.0.3",
+        "node-gyp": "^12.4.0",
+        "tar": "^7.5.21"
     }
 }
