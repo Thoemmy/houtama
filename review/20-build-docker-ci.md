@@ -15,6 +15,8 @@ which Kontama itself can verify (area 16). `.dockerignore` keeps `.env`, `data/`
 
 ## 20.1 The runtime image is built on someone else's mutable image — Medium (supply chain)
 
+**Status: ✅ Fixed.** The base stage is built in this repository from `node:22-bookworm-slim` and `golang:1.27-bookworm`, both pinned by digest. It runs `apt-get upgrade`, installs Docker CLI and Compose from Docker's Debian repository, and updates the bundled npm to 11. Builds never take the base stage from the cache, Dependabot proposes new digests weekly, and the release check scans the built image with Trivy.
+
 ```dockerfile
 FROM louislam/dockge:base AS build
 FROM louislam/dockge:base AS release

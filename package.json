@@ -17,7 +17,6 @@
         "release-final": "tsx ./extra/test-docker.ts && tsx extra/update-version.ts && npm run build:frontend && npm run build:docker",
         "release-beta": "tsx ./extra/test-docker.ts && tsx extra/update-version.ts && npm run build:frontend && npm run build:docker-beta",
         "build:frontend": "vite build --config ./frontend/vite.config.ts",
-        "build:docker-base": "docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t louislam/dockge:base -f ./docker/Base.Dockerfile . --push",
         "build:docker": "node ./extra/env2arg.js docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t ghcr.io/thoemmy/kontama:latest -t ghcr.io/thoemmy/kontama:1 -t ghcr.io/thoemmy/kontama:$VERSION -t ghcr.io/thoemmy/kontama:beta -t ghcr.io/thoemmy/kontama:nightly --target release -f ./docker/Dockerfile . --push",
         "build:docker-beta": "node ./extra/env2arg.js docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t ghcr.io/thoemmy/kontama:beta -t ghcr.io/thoemmy/kontama:$VERSION --target release -f ./docker/Dockerfile . --push",
         "release-nightly": "npm run build:frontend && docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t ghcr.io/thoemmy/kontama:nightly --target nightly -f ./docker/Dockerfile . --push",
@@ -52,7 +51,7 @@
         "socket.io": "~4.8.4",
         "socket.io-client": "~4.8.4",
         "ts-command-line-args": "~2.5.1",
-        "tsx": "~4.19.3",
+        "tsx": "~4.23.15",
         "type-fest": "~4.3.3",
         "yaml": "~2.9.1"
     },
