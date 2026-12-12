@@ -2,6 +2,9 @@
 # the comment). Dependabot proposes new SHAs once a week, grouped in one PR;
 # major versions come as PRs of their own. Pull requests that change the
 # release or nightly workflow run .github/workflows/release-check.yml.
+# The base images in docker/Dockerfile (node, golang) are pinned by digest;
+# Dependabot proposes new digests and minor versions the same way, and those
+# pull requests run the release check too.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -16,3 +19,17 @@ updates:
       actions:
         patterns: ["*"]
         update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    ignore:
+      # Node.js majors (22 -> 24) and Go majors are a decision of their own
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      base-images:
+        patterns: ["*"]
